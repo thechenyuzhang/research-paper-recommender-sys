@@ -1,35 +1,27 @@
-# Paper Recommender · Discovery dashboard
+# Paper Recommender · Can I trust the match?
 
-This React prototype explores an onboarding flow for discovering papers. A reader chooses keywords, considers a sample upload and lands in a dashboard for inspecting results.
+I wanted a reader scanning machine learning papers to understand why one might deserve a closer look. The React dashboard puts the keyword and abstract beside each title. Its two sample rows show how easily a convincing layout can hide a data error.
 
-## A reader looking for one paper
+## Read across the rows
 
-Imagine a student who wants to learn how feedback affects programming practice. They select “feedback” and “programming,” then arrive at a list of papers. What should help them decide which result to open first?
+| Title in [the table](src/views/TableList/TableList.js#L57-L82) | Matched keyword | What the attached abstract describes |
+|---|---|---|
+| Imputer | Neural Network | Neural Additive Models and interpretability |
+| Neural Additive Models | Neural Network | Imputer and sequence generation |
 
-| Screen | Question to ask |
-|---|---|
-| Onboarding | Are the reader's interests expressed in their own terms? |
-| Upload step | Can they tell what would happen to a document? |
-| Dashboard | Can they identify a useful paper and understand why it appears? |
+The abstracts are paired with the opposite titles. Both rows have the same broad keyword, so that label gives the reader little help catching the mismatch. I would tie each title, abstract and author list to one stable paper identifier before evaluating relevance.
 
-The final question exposes a limitation of a static example. A paper that looks relevant might be present regardless of the keywords. Try two unrelated sets of interests and inspect the source of the rows before interpreting a change in layout as a ranking decision.
+The [onboarding flow](src/layouts/HorizontalLinearStepper.js) asks for keywords and a sample paper, then offers account creation. [The dashboard](src/views/Dashboard/Dashboard.js) links to `/admin/recommendation`. Its [route](src/routes.js) renders a hard-coded table. This version demonstrates the reading interface. A ranking study would require a fixed collection, judged queries and an actual scoring service.
 
-## Implementation
-
-Start with [the onboarding stepper](src/layouts/HorizontalLinearStepper.js), follow [the route definitions](src/routes.js) and inspect [the paper table](src/views/TableList/TableList.js) alongside [the dashboard](src/views/Dashboard/Dashboard.js).
-
-Use a compatible legacy Node environment. The checkout has a package manifest without a lockfile, so dependency resolution can vary. Inspect the sample paper rows before configuring a separate recommendation service.
-
-## Run locally
+<details>
+<summary>Local setup and dashboard credit</summary>
 
 ```sh
 npm install && npm start
 ```
 
-## Prototype scope
+Use a compatible legacy Node environment. This snapshot has a package manifest without a lockfile, so dependency resolution can vary. Inspect the sample rows without uploading private papers.
 
-The table demonstrates the intended reading interface using example content. Ranking quality and keyword attribution require a connected service and evaluation data. The UI builds on the Creative Tim dashboard under the [included license](LICENSE.md).
+The UI builds on the Creative Tim dashboard under the [included license](LICENSE.md).
 
-## What would justify a recommendation claim?
-
-Use a fixed paper collection and a set of independently judged reading tasks. Compare a keyword baseline with any proposed ranking method using the same candidate set. Keep relevance judgments separate from interface feedback, such as whether readers can locate an abstract.
+</details>
